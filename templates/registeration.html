@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Account | MoneyMate</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #071b45;
+      --green: #12d17a;
+      --green-dark: #0a9d5a;
+      --lime: #7dff5a;
+      --blue: #1e6fe8;
+      --ink: #0c1f4a;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; color: var(--ink); min-height: 100vh; background: #eaf7f1; overflow-x: hidden; }
+    .page { min-height: 100vh; display: flex; position: relative; }
+
+    /* ===== Left panel ===== */
+    .left {
+      flex: 1.1; position: relative; color: #fff; padding: 40px 48px; overflow: hidden; min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 55%, rgba(18,209,122,.55), transparent 45%),
+        radial-gradient(circle at 80% 95%, rgba(18,209,122,.6), transparent 40%),
+        linear-gradient(160deg, #04284b 0%, #05403f 50%, #0a6a4c 100%);
+    }
+    .blob {
+      position: absolute; border-radius: 50%; opacity: .5;
+      background: linear-gradient(135deg, #14e08a, #0a8f5b); animation: drift 12s ease-in-out infinite;
+    }
+    .blob.b1 { width: 380px; height: 380px; bottom: -200px; left: -130px; }
+    .blob.b2 { width: 300px; height: 300px; bottom: -120px; right: 10%; animation-delay: -5s; }
+    @keyframes drift { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(28px,-22px) scale(1.08); } }
+    .left > * { position: relative; z-index: 2; }
+
+    .logo-row { display: flex; align-items: center; gap: 22px; margin-bottom: 36px; }
+    .logo-mark {
+      width: 92px; height: 92px; border-radius: 26px; display: grid; place-items: center;
+      font-size: 3rem; color: #fff; position: relative; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      box-shadow: 0 14px 30px rgba(0,0,0,.35);
+    }
+    .logo-mark .coin {
+      position: absolute; right: -10px; bottom: -10px; width: 36px; height: 36px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffe27a, #f0a500);
+      color: #8a5a00; font-size: 1.05rem; font-weight: 700; display: grid; place-items: center; border: 2px solid #fff;
+    }
+    .logo-text { font-weight: 700; font-size: 3.2rem; line-height: 1; }
+    .logo-text span { color: var(--green); }
+    .logo-tag { display: block; font-size: 1.2rem; margin-top: 8px; }
+
+    .left h1 { font-weight: 800; font-size: clamp(2rem, 3.4vw, 3rem); margin-bottom: 14px; }
+    .left h1 span { color: #2ee6a0; }
+    .left h4 { font-weight: 500; font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.3; margin-bottom: 34px; }
+
+    .feat-list { display: flex; flex-direction: column; gap: 14px; }
+    .feat-item { display: flex; align-items: center; gap: 16px; transition: transform .3s; }
+    .feat-item:hover { transform: translateX(10px); }
+    .feat-item .fi {
+      width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; font-size: 2rem; color: #fff; flex-shrink: 0;
+      background: linear-gradient(135deg, #0fbf6a, #0a8f6a); border: 3px solid rgba(255,255,255,.25);
+      box-shadow: 0 8px 18px rgba(0,0,0,.25);
+    }
+    .feat-item b { display: block; font-size: 1.15rem; font-weight: 600; }
+    .feat-item small { font-size: .95rem; opacity: .95; }
+
+    /* Illustration */
+    .illus { position: absolute !important; right: 20px; bottom: 30px; width: 460px; height: 760px; z-index: 1 !important; max-height: 88vh; }
+    .script {
+      position: absolute; top: 0; right: -20px; font-family: 'Caveat', cursive; font-weight: 700;
+      font-size: 2.3rem; line-height: 1; transform: rotate(-12deg); text-align: left;
+      animation: bob 5s ease-in-out infinite;
+    }
+    .script::after {
+      content: ""; display: block; width: 130px; height: 4px; border-radius: 4px; margin: 6px 0 0 50px;
+      background: #fff; transform: rotate(-8deg);
+    }
+    .girl { position: absolute; bottom: 150px; left: 70px; font-size: 14rem; line-height: 1; animation: bob 4s ease-in-out infinite; filter: drop-shadow(0 14px 16px rgba(0,0,0,.4)); }
+    .phone-mini {
+      position: absolute; left: 0; top: 270px; width: 105px; height: 190px; border-radius: 18px; border: 5px solid #101c33;
+      background: linear-gradient(160deg, #0a2d6e, #051a42); text-align: center; padding-top: 28px;
+      transform: rotate(-6deg); box-shadow: 0 16px 26px rgba(0,0,0,.45); animation: bob 4.5s ease-in-out infinite reverse;
+    }
+    .phone-mini i { font-size: 1.8rem; color: #2ee6a0; }
+    .phone-mini small { display: block; font-size: .55rem; font-weight: 700; }
+    .phone-mini .ok { width: 36px; height: 36px; border-radius: 50%; background: var(--green); display: grid; place-items: center; margin: 22px auto 0; font-size: 1.2rem; }
+    .spark { position: absolute; right: 30px; top: 230px; width: 4px; height: 20px; background: #ffe45e; border-radius: 3px; transform: rotate(-30deg); box-shadow: 18px 14px 0 #ffe45e, 28px 38px 0 #ffe45e; }
+    .props { position: absolute; bottom: 0; left: 0; right: 0; height: 200px; }
+    .stage { position: absolute; bottom: 0; left: 0; width: 100%; height: 50px; border-radius: 50%; background: linear-gradient(#a9c8f0, #5f8fd0); box-shadow: 0 10px 20px rgba(0,0,0,.35); }
+    .piggy { position: absolute; bottom: 30px; left: 20px; font-size: 7rem; animation: bob 3.4s ease-in-out infinite; }
+    .coins { position: absolute; bottom: 28px; left: 190px; font-size: 4.2rem; letter-spacing: -26px; }
+    .plant { position: absolute; bottom: 25px; right: 10px; font-size: 6.5rem; animation: sway 5s ease-in-out infinite; transform-origin: bottom center; }
+    @keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+    @keyframes sway { 0%,100% { rotate: -3deg; } 50% { rotate: 4deg; } }
+
+    /* ===== Right panel ===== */
+    .right {
+      flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 90px 30px 30px; perspective: 1200px;
+      background:
+        radial-gradient(circle at 85% 0%, #b9f3d8, transparent 38%),
+        radial-gradient(circle at 100% 100%, #aee9cf, transparent 40%), #eef8ff;
+    }
+    .signin-top { position: absolute; top: 28px; right: 36px; display: flex; align-items: center; gap: 18px; font-size: .95rem; }
+    .btn-signin {
+      border: 2px solid var(--navy); color: var(--navy); border-radius: 40px; padding: 7px 22px; font-weight: 600; background: transparent; transition: .3s;
+    }
+    .btn-signin:hover { background: var(--navy); color: #fff; }
+
+    .reg-card {
+      width: 100%; max-width: 620px; background: rgba(255,255,255,.97); border-radius: 36px;
+      padding: 22px 46px 24px; border: 1px solid #d7e6fb; box-shadow: 0 30px 60px rgba(10,60,120,.18);
+      transition: transform .2s ease-out; transform-style: preserve-3d;
+      animation: cardIn 1s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(50px) rotateX(12deg); } }
+    .reg-card .logo-mark { width: 74px; height: 62px; font-size: 2.1rem; border-radius: 18px; margin: 0 auto; }
+    .reg-card .logo-mark .coin { width: 26px; height: 26px; font-size: .8rem; right: -14px; bottom: -8px; }
+    .reg-card h2 { font-weight: 800; font-size: 2rem; text-align: center; margin: 8px 0 2px; }
+    .reg-card .sub { text-align: center; margin-bottom: 16px; }
+
+    .field {
+      display: flex; align-items: center; gap: 16px; padding: 0 22px; height: 54px;
+      border: 1.5px solid #cfdcf3; border-radius: 30px; background: #fff; margin-bottom: 11px;
+      transition: border-color .3s, box-shadow .3s, transform .3s;
+    }
+    .field:focus-within { border-color: var(--green-dark); box-shadow: 0 0 0 4px rgba(18,209,122,.2); transform: translateY(-2px); }
+    .field.invalid { border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,.15); }
+    .field > i:first-child { font-size: 1.4rem; color: var(--navy); width: 26px; text-align: center; }
+    .field input { border: 0; outline: 0; flex: 1; font-size: 1rem; background: transparent; color: var(--ink); min-width: 0; }
+    .field input::placeholder { color: #5d6a86; }
+    .field .toggle { cursor: pointer; font-size: 1.3rem; color: var(--navy); }
+
+    .cat-label { font-weight: 600; margin: 4px 0 8px; }
+    .cat-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .cat {
+      flex: 1; min-width: 110px; height: 46px; border-radius: 30px; border: 1.5px solid #cfdcf3; background: #fff;
+      font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: .3s; color: var(--ink);
+    }
+    .cat:hover { transform: translateY(-3px); border-color: var(--green-dark); }
+    .cat.active { background: linear-gradient(90deg, #0fbf6a, #0a9d6a); color: #fff; border-color: transparent; font-weight: 600; box-shadow: 0 8px 18px rgba(18,209,122,.4); }
+
+    .form-check-input { width: 1.4em; height: 1.4em; border-radius: 6px; margin-top: 0; }
+    .form-check-input:checked { background-color: var(--green-dark); border-color: var(--green-dark); }
+    .terms a, .link-g { color: var(--green-dark); text-decoration: none; font-weight: 500; }
+    .terms a:hover, .link-g:hover { text-decoration: underline; }
+
+    .btn-signup {
+      width: 100%; height: 56px; border: 0; border-radius: 40px; color: #fff; font-weight: 600; font-size: 1.25rem;
+      background: linear-gradient(90deg, #0fbf6a, #0a8f6a); margin: 14px 0 10px;
+      box-shadow: 0 12px 26px rgba(18,209,122,.4); transition: .3s;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+    }
+    .btn-signup:hover { transform: translateY(-3px); box-shadow: 0 18px 34px rgba(18,209,122,.55); color: #fff; }
+    .btn-signup .arr { transition: transform .3s; }
+    .btn-signup:hover .arr { transform: translateX(6px); }
+
+    .or-line { display: flex; align-items: center; gap: 14px; margin: 8px 0 12px; font-size: .95rem; }
+    .or-line::before, .or-line::after { content: ""; flex: 1; height: 1px; background: #cfdcf3; }
+
+    .btn-social {
+      width: 100%; height: 76px; border-radius: 22px; border: 1.5px solid #cfdcf3; background: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      font-weight: 500; transition: .3s; color: var(--ink);
+    }
+    .btn-social:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(30,100,200,.18); border-color: var(--green-dark); }
+    .btn-social i { font-size: 1.8rem; line-height: 1; }
+    .g-icon { background: conic-gradient(from -45deg, #ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    .bottom { text-align: center; margin-top: 14px; font-weight: 500; }
+    #msg { display: none; border-radius: 14px; font-size: .9rem; }
+
+    @media (max-width: 991px) {
+      .page { flex-direction: column; }
+      .left { min-height: auto; padding: 32px 22px 36px; }
+      .illus { display: none; }
+      .logo-mark { width: 70px; height: 70px; font-size: 2.2rem; }
+      .logo-text { font-size: 2.2rem; }
+      .right { padding: 90px 14px 30px; }
+      .reg-card { padding: 22px 20px; border-radius: 28px; }
+      .signin-top { right: 16px; top: 22px; font-size: .8rem; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- LEFT PANEL -->
+  <section class="left">
+    <div class="blob b1"></div><div class="blob b2"></div>
+
+    <div class="logo-row">
+      <div class="logo-mark"><i class="bi bi-wallet2"></i><span class="coin">₹</span></div>
+      <div>
+        <div class="logo-text">Money<span>Mate</span></div>
+        <span class="logo-tag">Track Smart, Save More.</span>
+      </div>
+    </div>
+
+    <h1>Join <span>MoneyMate</span></h1>
+    <h4>Start Your Smart<br>Financial Journey Today!</h4>
+
+    <div class="feat-list">
+      <div class="feat-item"><div class="fi"><i class="bi bi-shield-check"></i></div><div><b>Secure &amp; Private</b><small>Your data is always safe</small></div></div>
+      <div class="feat-item"><div class="fi"><i class="bi bi-bar-chart-fill"></i></div><div><b>Track Expenses</b><small>Stay on top of your spending</small></div></div>
+      <div class="feat-item"><div class="fi"><i class="bi bi-piggy-bank-fill"></i></div><div><b>Save More</b><small>Reach your goals faster</small></div></div>
+      <div class="feat-item"><div class="fi"><i class="bi bi-bullseye"></i></div><div><b>Achieve Goals</b><small>Plan and achieve your dreams</small></div></div>
+    </div>
+
+    <div class="illus">
+      <div class="script">Smart Choice<br>for a Better<br>Tomorrow</div>
+      <div class="spark"></div>
+      <div class="girl">👩🏻‍🦱</div>
+      <div class="phone-mini"><i class="bi bi-wallet2"></i><small>MoneyMate</small><div class="ok"><i class="bi bi-check-lg"></i></div></div>
+      <div class="props">
+        <div class="stage"></div>
+        <div class="piggy">🐷</div>
+        <div class="coins">🪙🪙🪙</div>
+        <div class="plant">🪴</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT PANEL -->
+  <section class="right">
+    <div class="signin-top">
+      <span>Already have an account?</span>
+      <a href="login.html" class="btn btn-signin">Sign In <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+
+    <div class="reg-card" id="card">
+      <div class="logo-mark"><i class="bi bi-wallet2"></i><span class="coin">₹</span></div>
+      <h2>Create Your Account</h2>
+      <p class="sub">It's quick and easy. Get started now!</p>
+
+      <div id="msg" class="alert py-2 text-center"></div>
+
+      <form id="regForm" novalidate>
+        <label class="field"><i class="bi bi-person-fill"></i><input type="text" id="name" placeholder="Full Name" required></label>
+        <label class="field"><i class="bi bi-envelope-fill"></i><input type="email" id="email" placeholder="Email Address" required></label>
+        <label class="field"><i class="bi bi-telephone-fill"></i><input type="tel" id="mobile" placeholder="Mobile Number" maxlength="10" required></label>
+        <label class="field"><i class="bi bi-lock-fill"></i><input type="password" id="pass" placeholder="Create Password" required><i class="bi bi-eye-slash toggle" data-target="pass"></i></label>
+        <label class="field"><i class="bi bi-lock-fill"></i><input type="password" id="cpass" placeholder="Confirm Password" required><i class="bi bi-eye-slash toggle" data-target="cpass"></i></label>
+
+        <div class="cat-label">Select Your Category</div>
+        <div class="cat-row" id="cats">
+          <button type="button" class="cat active" data-v="Student"><i class="bi bi-person-fill"></i> Student</button>
+          <button type="button" class="cat" data-v="Working Professional"><i class="bi bi-briefcase-fill"></i> Working Professional</button>
+          <button type="button" class="cat" data-v="Other"><i class="bi bi-three-dots"></i> Other</button>
+        </div>
+
+        <div class="form-check d-flex align-items-center gap-2 ps-0 mt-3 terms">
+          <input class="form-check-input ms-0" type="checkbox" id="agree" checked>
+          <label class="form-check-label" for="agree">I agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a></label>
+        </div>
+
+        <button type="submit" class="btn btn-signup"><i class="bi bi-person-plus-fill"></i> Sign Up <i class="bi bi-arrow-right arr"></i></button>
+      </form>
+
+      <div class="or-line">or continue with</div>
+      <div class="row g-3">
+        <div class="col-6"><button class="btn btn-social"><i class="bi bi-google g-icon"></i>Continue with Google</button></div>
+        <div class="col-6"><button class="btn btn-social"><i class="bi bi-facebook" style="color:#1877f2"></i><span style="color:#1877f2">Continue with Facebook</span></button></div>
+      </div>
+
+      <div class="bottom">Already have an account? <a href="login.html" class="link-g ms-2">Sign In</a></div>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Show / hide password toggles
+  document.querySelectorAll('.toggle').forEach(t => {
+    t.addEventListener('click', () => {
+      const input = document.getElementById(t.dataset.target);
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      t.className = 'bi toggle ' + (show ? 'bi-eye' : 'bi-eye-slash');
+    });
+  });
+
+  // Category pills
+  let category = 'Student';
+  document.querySelectorAll('.cat').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      category = btn.dataset.v;
+    });
+  });
+
+  // Validation (demo only)
+  const msg = document.getElementById('msg');
+  const show = (type, text) => { msg.style.display = 'block'; msg.className = 'alert alert-' + type + ' py-2 text-center'; msg.textContent = text; };
+  const mark = (id, bad) => document.getElementById(id).closest('.field').classList.toggle('invalid', bad);
+
+  document.getElementById('regForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const checks = {
+      name: v('name').length < 2,
+      email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')),
+      mobile: !/^[6-9]\d{9}$/.test(v('mobile')),
+      pass: v('pass').length < 6,
+      cpass: v('cpass') !== v('pass') || !v('cpass')
+    };
+    Object.entries(checks).forEach(([id, bad]) => mark(id, bad));
+
+    if (checks.name || checks.email || checks.mobile) return show('danger', 'Please enter a valid name, email and 10-digit mobile number.');
+    if (checks.pass) return show('danger', 'Password must be at least 6 characters.');
+    if (checks.cpass) return show('danger', 'Passwords do not match.');
+    if (!document.getElementById('agree').checked) return show('danger', 'Please accept the Terms & Conditions.');
+
+    show('success', `Welcome, ${v('name')}! Your ${category} account is created. Redirecting to login...`);
+    setTimeout(() => { window.location.href = 'login.html'; }, 1500);
+  });
+
+  // Subtle 3D tilt on card
+  const card = document.getElementById('card');
+  const right = document.querySelector('.right');
+  right.addEventListener('mousemove', e => {
+    if (innerWidth < 992) return;
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    card.style.transform = `rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+  });
+  right.addEventListener('mouseleave', () => { card.style.transform = ''; });
+</script>
+</body>
+</html>
