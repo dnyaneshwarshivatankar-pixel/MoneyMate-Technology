@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Money | MoneyMate</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050818;
+      --card: rgba(18, 20, 48, .75);
+      --line: rgba(140, 110, 255, .35);
+      --purple: #8b4dff;
+      --purple-2: #6a2fe0;
+      --green: #4ff07a;
+      --pink: #ff4d8d;
+      --blue: #4d8dff;
+      --yellow: #f5b942;
+      --gray: #7b7f99;
+      --muted: #9aa0c0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif; color: #fff; min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 0%, #1b1050 0%, transparent 55%),
+        radial-gradient(circle at 100% 60%, #2a0f6b 0%, transparent 45%),
+        var(--bg);
+      display: flex; justify-content: center; overflow-x: hidden;
+    }
+    .app { width: 100%; max-width: 460px; padding: 18px 16px 120px; position: relative; }
+
+    /* Floating glow orbs */
+    .orb { position: fixed; border-radius: 50%; filter: blur(80px); opacity: .35; z-index: -1; animation: drift 14s ease-in-out infinite; }
+    .orb.o1 { width: 280px; height: 280px; background: #6a2fe0; top: 10%; left: -80px; }
+    .orb.o2 { width: 240px; height: 240px; background: #1fd47a; bottom: 10%; right: -80px; animation-delay: -6s; opacity: .2; }
+    @keyframes drift { 0%,100% { transform: translate(0,0); } 50% { transform: translate(40px,-30px); } }
+
+    /* Status bar */
+    .status { display: flex; justify-content: space-between; align-items: center; font-weight: 600; padding: 4px 8px 10px; font-size: .95rem; }
+    .status .icons { display: flex; gap: 8px; font-size: 1rem; }
+
+    /* Header */
+    .head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+    .head h1 { font-weight: 800; font-size: 2rem; margin: 0; }
+    .head p { color: var(--muted); margin: 2px 0 0; }
+    .bell {
+      width: 56px; height: 56px; border-radius: 18px; background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12); display: grid; place-items: center; position: relative; font-size: 1.4rem;
+      transition: transform .3s;
+    }
+    .bell:hover { transform: rotate(-12deg) scale(1.08); }
+    .bell::after { content: ""; position: absolute; top: 10px; right: 11px; width: 9px; height: 9px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 8px var(--purple); }
+
+    /* Glass card */
+    .glass {
+      background: var(--card); border: 1px solid var(--line); border-radius: 26px;
+      backdrop-filter: blur(14px); box-shadow: 0 14px 40px rgba(0,0,0,.45), inset 0 0 30px rgba(120,80,255,.08);
+    }
+
+    /* Balance */
+    .balance {
+      padding: 22px 22px 18px; position: relative; overflow: hidden; margin-bottom: 14px;
+      border-color: rgba(120,160,255,.45);
+      background: linear-gradient(135deg, rgba(10,14,40,.9), rgba(40,20,100,.7));
+      transform-style: preserve-3d; transition: transform .2s ease-out;
+    }
+    .balance small.lbl { color: var(--muted); font-size: 1.05rem; }
+    .balance .amount { font-size: 2.9rem; font-weight: 800; color: var(--green); letter-spacing: -1px; line-height: 1.1; margin: 8px 0 10px; text-shadow: 0 0 24px rgba(79,240,122,.35); }
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 30px; background: rgba(79,240,122,.12); border: 1px solid rgba(79,240,122,.35); color: var(--green); font-weight: 600; }
+    .vs { color: var(--muted); margin-left: 12px; }
+
+    /* Wallet illustration */
+    .wallet-art { position: absolute; right: 18px; top: 28px; width: 150px; height: 140px; animation: bob 4s ease-in-out infinite; transform: rotate(-4deg); }
+    .wallet-art .card1, .wallet-art .card2 { position: absolute; border-radius: 12px; }
+    .wallet-art .card1 { width: 95px; height: 62px; left: 25px; top: 0; transform: rotate(-12deg); background: linear-gradient(135deg, #9b5cff, #5a2fe0); box-shadow: 0 8px 18px rgba(0,0,0,.4); }
+    .wallet-art .card1::before { content: ""; position: absolute; left: 10px; top: 18px; width: 20px; height: 16px; border-radius: 4px; background: linear-gradient(135deg, #ffd7a0, #e89a5b); }
+    .wallet-art .card2 { width: 70px; height: 60px; left: 85px; top: 6px; transform: rotate(8deg); background: linear-gradient(135deg, #3be88c, #139a5a); }
+    .wallet-art .body {
+      position: absolute; left: 0; bottom: 0; width: 135px; height: 85px; border-radius: 14px 14px 20px 20px;
+      background: linear-gradient(160deg, #3a2b8f, #1a1250); border: 1px solid rgba(160,130,255,.35); box-shadow: 0 14px 24px rgba(0,0,0,.5);
+    }
+    .wallet-art .clasp { position: absolute; right: -20px; bottom: 16px; width: 56px; height: 40px; border-radius: 20px 10px 10px 20px; background: linear-gradient(160deg, #3a2b8f, #1a1250); border: 1px solid rgba(160,130,255,.35); display: grid; place-items: center; color: rgba(255,255,255,.35); font-weight: 700; }
+    @keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+
+    .btn-act {
+      width: 100%; padding: 16px 10px; border-radius: 22px; background: rgba(8,10,30,.8); color: #fff;
+      border: 1px solid rgba(255,255,255,.14); font-weight: 600; font-size: 1.05rem;
+      display: flex; align-items: center; justify-content: center; gap: 12px; transition: .3s;
+    }
+    .btn-act i { font-size: 1.6rem; }
+    .btn-act:hover { color: #fff; transform: translateY(-4px); border-color: var(--purple); box-shadow: 0 10px 24px rgba(139,77,255,.35); }
+
+    /* Stat cards */
+    .stat { padding: 16px 14px; height: 100%; transition: transform .3s, box-shadow .3s; }
+    .stat:hover { transform: translateY(-6px) scale(1.03); }
+    .stat .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 1.4rem; margin-bottom: 14px; }
+    .stat .t { color: var(--muted); font-size: .98rem; }
+    .stat .v { font-weight: 700; font-size: 1.28rem; margin: 2px 0; }
+    .stat .m { color: var(--muted); font-size: .92rem; }
+    .stat .g { font-weight: 600; margin-top: 6px; font-size: .92rem; }
+    .st-income { border-color: rgba(60,220,200,.5); } .st-income .ic { background: rgba(79,240,122,.12); color: var(--green); } .st-income .v, .st-income .g { color: var(--green); }
+    .st-exp { border-color: rgba(170,90,255,.55); } .st-exp .ic { background: rgba(170,90,255,.18); color: #b266ff; } .st-exp .v, .st-exp .g { color: var(--pink); }
+    .st-sav { border-color: rgba(80,120,255,.55); } .st-sav .ic { background: rgba(77,141,255,.15); color: var(--blue); } .st-sav .v, .st-sav .g { color: var(--blue); }
+
+    /* Breakdown */
+    .break { padding: 20px 18px; margin-top: 14px; }
+    .break h5 { font-weight: 700; margin: 0; }
+    .break .sel { color: var(--muted); }
+    .dots-btn { width: 46px; height: 46px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14); color: #fff; display: grid; place-items: center; }
+    .legend { list-style: none; padding: 0; margin: 14px 0 0; }
+    .legend li { display: grid; grid-template-columns: 14px 1fr 38px 62px; align-items: center; gap: 10px; margin-bottom: 13px; font-size: .95rem; transition: transform .25s; cursor: default; }
+    .legend li:hover { transform: translateX(6px); }
+    .legend .d { width: 14px; height: 14px; border-radius: 50%; }
+    .legend .pc { text-align: right; color: #d8dbf5; } .legend .am { text-align: right; color: #d8dbf5; }
+
+    .donut-wrap { display: grid; place-items: center; }
+    .donut {
+      width: 190px; height: 190px; border-radius: 50%; position: relative;
+      background: conic-gradient(#9b4dff 0 35%, #ff4d8d 0 60%, #3b86ee 0 75%, #3fd16a 0 85%, #f5b942 0 93%, #7b7f99 0 100%);
+      box-shadow: 0 0 40px rgba(139,77,255,.35);
+      animation: donutIn 1.3s cubic-bezier(.2,.8,.2,1) both; transition: transform .4s;
+    }
+    .donut:hover { transform: rotate(8deg) scale(1.05); }
+    .donut::after { content: ""; position: absolute; inset: 38px; border-radius: 50%; background: #070a1f; }
+    .donut .c { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; text-align: center; }
+    .donut .c b { font-size: 1.1rem; } .donut .c small { color: var(--muted); }
+    @keyframes donutIn { from { transform: rotate(-200deg) scale(.4); opacity: 0; } }
+
+    /* Goal */
+    .goal { padding: 18px; margin-top: 14px; display: flex; align-items: center; gap: 16px; }
+    .goal .gi { width: 70px; height: 70px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-size: 2rem; background: radial-gradient(circle at 30% 30%, #7a4bff, #3a1c9a); box-shadow: 0 0 22px rgba(139,77,255,.6); animation: pulse 2.5s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(139,77,255,.6); } 70% { box-shadow: 0 0 0 16px rgba(139,77,255,0); } 100% { box-shadow: 0 0 0 0 rgba(139,77,255,0); } }
+    .goal h6 { font-weight: 700; margin: 0; font-size: 1.15rem; }
+    .goal p { color: var(--muted); margin: 0 0 12px; font-size: .95rem; }
+    .track { height: 10px; border-radius: 10px; background: rgba(255,255,255,.1); overflow: hidden; }
+    .fill { height: 100%; width: 0; border-radius: 10px; background: linear-gradient(90deg, #3fd16a, #6dff8f); box-shadow: 0 0 12px rgba(79,240,122,.7); transition: width 1.6s cubic-bezier(.2,.8,.2,1); }
+    .goal .pct { text-align: right; }
+    .goal .pct b { color: var(--green); font-size: 1.9rem; display: block; line-height: 1; }
+    .goal .pct small { color: var(--muted); white-space: nowrap; }
+
+    .btn-insights {
+      width: 100%; margin-top: 14px; padding: 16px; border: 1px solid rgba(190,150,255,.6); border-radius: 22px; color: #fff;
+      font-weight: 600; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; gap: 12px;
+      background: linear-gradient(90deg, #7a3df0, #a55cff); box-shadow: 0 10px 28px rgba(139,77,255,.5); transition: .3s;
+    }
+    .btn-insights:hover { color: #fff; transform: translateY(-4px); box-shadow: 0 16px 36px rgba(139,77,255,.7); }
+    .btn-insights i { font-size: 1.4rem; transition: transform .3s; }
+    .btn-insights:hover i { transform: translate(4px,-4px) rotate(8deg); }
+
+    /* Bottom nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 460px;
+      background: rgba(6,8,26,.92); backdrop-filter: blur(16px); border-top: 1px solid rgba(255,255,255,.08);
+      display: flex; justify-content: space-around; align-items: center; padding: 10px 6px 14px; z-index: 50;
+    }
+    .nv { text-align: center; color: var(--gray); text-decoration: none; font-size: .82rem; flex: 1; transition: .3s; }
+    .nv i { display: block; font-size: 1.8rem; margin-bottom: 2px; }
+    .nv.active, .nv:hover { color: var(--purple); }
+    .fab {
+      width: 74px; height: 74px; border-radius: 50%; margin-top: -40px; border: 1px solid rgba(190,150,255,.7);
+      background: linear-gradient(135deg, #8b4dff, #5a28d8); color: #fff; font-size: 2.4rem; display: grid; place-items: center;
+      box-shadow: 0 10px 30px rgba(139,77,255,.7); transition: transform .35s; flex-shrink: 0;
+    }
+    .fab:hover { transform: rotate(90deg) scale(1.1); color: #fff; }
+
+    /* Reveal */
+    .rv { opacity: 0; transform: translateY(30px); animation: up .8s forwards; }
+    @keyframes up { to { opacity: 1; transform: none; } }
+
+    @media (max-width: 380px) {
+      .balance .amount { font-size: 2.3rem; } .wallet-art { transform: scale(.75) rotate(-4deg); right: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+
+<div class="app">
+
+  <!-- Status bar -->
+  <div class="status">
+    <span id="clock">9:41</span>
+    <span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span>
+  </div>
+
+  <!-- Header -->
+  <div class="head rv">
+    <div>
+      <h1>Your Money <span>💰</span></h1>
+      <p>Take control of your finances</p>
+    </div>
+    <div class="bell"><i class="bi bi-bell"></i></div>
+  </div>
+
+  <!-- Balance -->
+  <section class="glass balance rv" id="balance" style="animation-delay:.1s">
+    <small class="lbl">Total Balance</small>
+    <div class="amount">$<span data-count="4820">0</span>.00</div>
+    <div><span class="chip"><i class="bi bi-arrow-up-right"></i> 12.5%</span><span class="vs">vs last month</span></div>
+
+    <div class="wallet-art">
+      <div class="card2"></div><div class="card1"></div>
+      <div class="body"></div>
+      <div class="clasp">$</div>
+    </div>
+
+    <div class="row g-3 mt-3">
+      <div class="col-6"><button class="btn btn-act"><i class="bi bi-arrow-down-circle"></i> Add Money</button></div>
+      <div class="col-6"><button class="btn btn-act"><i class="bi bi-arrow-up-circle"></i> Send Money</button></div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="row g-2 rv" style="animation-delay:.2s">
+    <div class="col-4">
+      <div class="glass stat st-income">
+        <div class="ic"><i class="bi bi-graph-up-arrow"></i></div>
+        <div class="t">Income</div>
+        <div class="v">$<span data-count="7650" data-dec="1">0</span></div>
+        <div class="m">This Month</div>
+        <div class="g"><i class="bi bi-arrow-up-right"></i> 8.3%</div>
+      </div>
+    </div>
+    <div class="col-4">
+      <div class="glass stat st-exp">
+        <div class="ic"><i class="bi bi-credit-card-2-front"></i></div>
+        <div class="t">Expenses</div>
+        <div class="v">$<span data-count="2830" data-dec="1">0</span></div>
+        <div class="m">This Month</div>
+        <div class="g"><i class="bi bi-arrow-up-right"></i> 5.7%</div>
+      </div>
+    </div>
+    <div class="col-4">
+      <div class="glass stat st-sav">
+        <div class="ic"><i class="bi bi-piggy-bank"></i></div>
+        <div class="t">Savings</div>
+        <div class="v">$<span data-count="2340" data-dec="1">0</span></div>
+        <div class="m">This Month</div>
+        <div class="g"><i class="bi bi-arrow-up-right"></i> 15.2%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expenses breakdown -->
+  <section class="glass break rv" style="animation-delay:.3s">
+    <div class="d-flex justify-content-between align-items-start">
+      <div>
+        <h5>Expenses Breakdown</h5>
+        <div class="sel mt-1">This Month <i class="bi bi-chevron-down small"></i></div>
+      </div>
+      <button class="dots-btn"><i class="bi bi-three-dots"></i></button>
+    </div>
+
+    <div class="row align-items-center g-2">
+      <div class="col-6">
+        <ul class="legend">
+          <li><span class="d" style="background:#9b4dff"></span><span>Housing</span><span class="pc">35%</span><span class="am">$990.50</span></li>
+          <li><span class="d" style="background:#ff4d8d"></span><span>Food</span><span class="pc">25%</span><span class="am">$707.50</span></li>
+          <li><span class="d" style="background:#3b86ee"></span><span>Transport</span><span class="pc">15%</span><span class="am">$424.50</span></li>
+          <li><span class="d" style="background:#3fd16a"></span><span>Shopping</span><span class="pc">10%</span><span class="am">$283.00</span></li>
+          <li><span class="d" style="background:#f5b942"></span><span>Entertainment</span><span class="pc">8%</span><span class="am">$226.50</span></li>
+          <li><span class="d" style="background:#7b7f99"></span><span>Other</span><span class="pc">7%</span><span class="am">$198.00</span></li>
+        </ul>
+      </div>
+      <div class="col-6 donut-wrap">
+        <div class="donut"><div class="c"><b>$2,830.00</b><small>Total</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Monthly goal -->
+  <section class="glass goal rv" style="animation-delay:.4s">
+    <div class="gi"><i class="bi bi-bullseye"></i></div>
+    <div class="flex-grow-1">
+      <h6>Monthly Goal</h6>
+      <p>Save $5,000 this month</p>
+      <div class="track"><div class="fill" id="fill" data-w="68"></div></div>
+    </div>
+    <div class="pct"><b>68%</b><small>$3,400 / $5,000</small></div>
+  </section>
+
+  <button class="btn btn-insights rv" style="animation-delay:.5s"><i class="bi bi-rocket-takeoff"></i> View Financial Insights</button>
+</div>
+
+<!-- Bottom nav -->
+<nav class="bottom-nav">
+  <a href="#" class="nv active"><i class="bi bi-house-fill"></i>Home</a>
+  <a href="#" class="nv"><i class="bi bi-list-ul"></i>Transactions</a>
+  <a href="#" class="fab"><i class="bi bi-plus-lg"></i></a>
+  <a href="#" class="nv"><i class="bi bi-pie-chart-fill"></i>Budget</a>
+  <a href="#" class="nv"><i class="bi bi-person"></i>Profile</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Count-up numbers
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = +el.dataset.count, dec = el.dataset.dec;
+    const start = performance.now(), dur = 1600;
+    const fmt = n => dec
+      ? n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      : Math.round(n).toLocaleString('en-US');
+    (function tick(now) {
+      const p = Math.min((now - start) / dur, 1);
+      el.textContent = fmt(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    })(start);
+  });
+
+  // Animated goal bar
+  setTimeout(() => {
+    const f = document.getElementById('fill');
+    f.style.width = f.dataset.w + '%';
+  }, 700);
+
+  // 3D tilt on balance card
+  const bal = document.getElementById('balance');
+  bal.addEventListener('mousemove', e => {
+    const r = bal.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    bal.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+  });
+  bal.addEventListener('mouseleave', () => bal.style.transform = '');
+
+  // Live clock
+  const clock = document.getElementById('clock');
+  const setTime = () => {
+    const d = new Date();
+    clock.textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+  };
+  setTime(); setInterval(setTime, 30000);
+
+  // Bottom nav active state
+  document.querySelectorAll('.nv').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelectorAll('.nv').forEach(n => n.classList.remove('active'));
+    a.classList.add('active');
+  }));
+</script>
+</body>
+</html>
