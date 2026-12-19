@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | MoneyMate</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #071b45;
+      --green: #12d17a;
+      --green-dark: #0a9d5a;
+      --lime: #7dff5a;
+      --blue: #1e6fe8;
+      --ink: #0c1f4a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif; color: var(--ink); min-height: 100vh;
+      background: #eaf7f1; overflow-x: hidden;
+    }
+
+    .page { min-height: 100vh; display: flex; position: relative; }
+
+    /* Left panel */
+    .left {
+      flex: 1.15; position: relative; color: #fff; padding: 50px 60px; overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(18,209,122,.55), transparent 35%),
+        radial-gradient(circle at 70% 90%, rgba(18,209,122,.6), transparent 45%),
+        linear-gradient(160deg, #052a4f 0%, #063a4a 45%, #0a5a45 100%);
+    }
+    .blob {
+      position: absolute; border-radius: 50%; filter: blur(2px); opacity: .55;
+      background: linear-gradient(135deg, #14e08a, #0a8f5b); animation: drift 12s ease-in-out infinite;
+    }
+    .blob.b1 { width: 320px; height: 320px; top: -140px; left: -100px; }
+    .blob.b2 { width: 420px; height: 420px; bottom: -220px; left: -120px; animation-delay: -4s; }
+    .blob.b3 { width: 260px; height: 260px; bottom: -100px; right: 30%; animation-delay: -7s; }
+    @keyframes drift { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px,-25px) scale(1.08); } }
+    .left > * { position: relative; z-index: 2; }
+
+    .logo-row { display: flex; align-items: center; gap: 18px; margin-bottom: 40px; }
+    .logo-mark {
+      width: 96px; height: 96px; border-radius: 26px; display: grid; place-items: center;
+      font-size: 3.2rem; color: #fff; position: relative;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      box-shadow: 0 14px 30px rgba(0,0,0,.35);
+    }
+    .logo-mark .coin {
+      position: absolute; right: -10px; bottom: -10px; width: 38px; height: 38px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffe27a, #f0a500);
+      color: #8a5a00; font-size: 1.1rem; font-weight: 700; display: grid; place-items: center;
+      border: 2px solid #fff;
+    }
+    .logo-text { font-weight: 700; font-size: 3rem; line-height: 1; }
+    .logo-text span { color: var(--green); }
+    .logo-tag { display: block; font-size: 1.1rem; font-weight: 400; margin-top: 6px; }
+
+    .left h1 { font-weight: 800; font-size: clamp(2.2rem, 3.6vw, 3.2rem); line-height: 1.12; margin-bottom: 18px; }
+    .left h1 span { color: var(--lime); }
+    .left p.sub { font-size: 1.15rem; max-width: 380px; margin-bottom: 28px; }
+
+    .feat-list { display: flex; flex-direction: column; gap: 10px; }
+    .feat-item { display: flex; align-items: center; gap: 16px; font-weight: 500; transition: transform .3s; }
+    .feat-item:hover { transform: translateX(8px); }
+    .feat-item .fi {
+      width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; font-size: 1.9rem;
+      color: #fff; background: rgba(18,209,122,.25); border: 2px solid rgba(18,209,122,.6);
+      box-shadow: inset 0 0 18px rgba(18,209,122,.4);
+    }
+
+    /* Illustration */
+    .illus { position: absolute !important; right: 30px; bottom: 150px; width: 330px; height: 400px; z-index: 1 !important; }
+    .girl { position: absolute; bottom: 0; left: 40px; font-size: 11rem; line-height: 1; animation: bob 4s ease-in-out infinite; filter: drop-shadow(0 12px 14px rgba(0,0,0,.35)); }
+    .chart-card {
+      position: absolute; top: 0; left: 40px; width: 150px; height: 105px; border-radius: 14px;
+      background: linear-gradient(160deg, #e5f0ff, #bcd7ff); padding: 10px;
+      box-shadow: 0 14px 26px rgba(0,0,0,.3); animation: bob 5s ease-in-out infinite reverse;
+    }
+    .chart-card .dots span { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); margin-right: 3px; }
+    .chart-card .bars { display: flex; align-items: flex-end; gap: 7px; height: 65px; margin-top: 6px; }
+    .chart-card .bars span { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(#9af0c4, #12b76a); animation: grow 1.6s ease-out both; }
+    .chart-card .bars span:nth-child(1){height:20px}.chart-card .bars span:nth-child(2){height:32px}
+    .chart-card .bars span:nth-child(3){height:46px}.chart-card .bars span:nth-child(4){height:62px}
+    @keyframes grow { from { height: 0; } }
+    .rupee-bubble {
+      position: absolute; top: 120px; right: 0; width: 100px; height: 100px; border-radius: 50%;
+      background: #fff; display: grid; place-items: center; box-shadow: 0 14px 26px rgba(0,0,0,.3);
+      animation: bob 3.5s ease-in-out infinite;
+    }
+    .rupee-bubble span {
+      width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center;
+      background: radial-gradient(circle at 30% 30%, #ffe97a, #f2b200);
+      font-size: 2.4rem; font-weight: 700; color: #8a5a00;
+    }
+    @keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+
+    .safe-box {
+      position: absolute; left: 60px; bottom: 50px; width: 440px; max-width: calc(100% - 120px);
+      display: flex; align-items: center; gap: 18px; padding: 18px 22px; border-radius: 20px;
+      background: rgba(18,209,122,.18); border: 1px solid rgba(18,209,122,.55);
+      backdrop-filter: blur(8px); z-index: 3 !important;
+    }
+    .safe-box .shield { font-size: 3.6rem; color: #2ee6a0; filter: drop-shadow(0 4px 8px rgba(0,0,0,.35)); }
+    .safe-box h6 { font-weight: 700; margin-bottom: 4px; font-size: 1.1rem; }
+    .safe-box p { margin: 0; font-size: .88rem; }
+
+    /* Right: login card */
+    .right { flex: 1; display: flex; align-items: center; justify-content: center; padding: 30px;
+      background:
+        radial-gradient(circle at 90% 0%, #bdf3d9, transparent 40%),
+        radial-gradient(circle at 100% 100%, #aee9cf, transparent 40%), #eef8ff;
+      perspective: 1200px;
+    }
+    .login-card {
+      width: 100%; max-width: 640px; background: rgba(255,255,255,.96); border-radius: 40px;
+      padding: 28px 46px 34px; border: 1px solid #d7e6fb;
+      box-shadow: 0 30px 60px rgba(10,60,120,.18);
+      transition: transform .2s ease-out; transform-style: preserve-3d;
+      animation: cardIn 1s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(50px) rotateX(12deg); } }
+    .top-link { text-align: right; font-size: .82rem; }
+    .top-link a { color: var(--green-dark); font-weight: 600; text-decoration: none; font-size: .95rem; }
+    .top-link a:hover { text-decoration: underline; }
+
+    .brand-center { text-align: center; margin: 6px 0 0; }
+    .brand-center .logo-mark { width: 84px; height: 70px; border-radius: 20px; font-size: 2.4rem; margin: 0 auto; }
+    .brand-center .logo-mark .coin { width: 30px; height: 30px; font-size: .9rem; right: -14px; bottom: -8px; }
+    .brand-center .name { font-weight: 800; font-size: 2.6rem; color: var(--navy); line-height: 1.1; margin-top: 10px; }
+    .brand-center .name span { color: var(--green-dark); }
+    .brand-line { display: flex; align-items: center; gap: 14px; font-weight: 500; font-size: 1.05rem; }
+    .brand-line::before, .brand-line::after { content: ""; flex: 1; height: 1px; background: #cfdcf3; }
+
+    .login-card h2 { font-weight: 700; font-size: 1.9rem; text-align: center; margin: 28px 0 4px; }
+    .login-card .welcome { text-align: center; margin-bottom: 22px; }
+
+    .field {
+      display: flex; align-items: center; gap: 14px; padding: 0 22px; height: 66px;
+      border: 1.5px solid #cfdcf3; border-radius: 22px; background: #fff; margin-bottom: 16px;
+      transition: border-color .3s, box-shadow .3s, transform .3s;
+    }
+    .field:focus-within { border-color: var(--green-dark); box-shadow: 0 0 0 4px rgba(18,209,122,.2); transform: translateY(-2px); }
+    .field i { font-size: 1.5rem; color: var(--navy); }
+    .field input { border: 0; outline: 0; flex: 1; font-size: 1.05rem; background: transparent; color: var(--ink); }
+    .field input::placeholder { color: #6b7894; }
+    .field .toggle { cursor: pointer; }
+
+    .form-check-input:checked { background-color: var(--green-dark); border-color: var(--green-dark); }
+    .form-check-input { width: 1.5em; height: 1.5em; border-radius: 6px; }
+    .forgot { color: var(--green-dark); font-weight: 600; text-decoration: none; }
+    .forgot:hover { text-decoration: underline; }
+
+    .btn-login {
+      width: 100%; height: 66px; border: 0; border-radius: 40px; color: #fff; font-weight: 600; font-size: 1.35rem;
+      background: linear-gradient(90deg, #0fbf6a, #0a8f6a); margin: 18px 0 14px;
+      box-shadow: 0 12px 26px rgba(18,209,122,.4); transition: .3s;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+    }
+    .btn-login:hover { transform: translateY(-3px); box-shadow: 0 18px 34px rgba(18,209,122,.55); color: #fff; }
+    .btn-login i { transition: transform .3s; }
+    .btn-login:hover i { transform: translateX(6px); }
+
+    .or-line { display: flex; align-items: center; gap: 14px; margin: 10px 0 14px; font-size: .95rem; }
+    .or-line::before, .or-line::after { content: ""; flex: 1; height: 1px; background: #cfdcf3; }
+
+    .btn-social {
+      width: 100%; height: 56px; border-radius: 30px; border: 1.5px solid #cfdcf3; background: #fff;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      font-weight: 600; font-size: 1.1rem; margin-bottom: 10px; transition: .3s; color: var(--ink);
+    }
+    .btn-social:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(30,100,200,.15); border-color: var(--green-dark); }
+    .btn-social i { font-size: 1.6rem; }
+    .g-icon { background: conic-gradient(from -45deg, #ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    .create { text-align: center; margin-top: 18px; font-weight: 500; }
+    .create a { color: var(--green-dark); font-weight: 600; text-decoration: none; margin-left: 8px; }
+    .create a:hover { text-decoration: underline; }
+
+    #msg { display: none; border-radius: 14px; font-size: .9rem; }
+
+    @media (max-width: 991px) {
+      .page { flex-direction: column; }
+      .left { padding: 36px 24px 200px; }
+      .logo-mark { width: 70px; height: 70px; font-size: 2.3rem; }
+      .logo-text { font-size: 2.2rem; }
+      .illus { display: none; }
+      .safe-box { left: 24px; right: 24px; max-width: none; bottom: 24px; }
+      .login-card { padding: 24px 22px 28px; border-radius: 30px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- LEFT PANEL -->
+  <section class="left">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+    <div class="logo-row">
+      <div class="logo-mark"><i class="bi bi-wallet2"></i><span class="coin">₹</span></div>
+      <div>
+        <div class="logo-text">Money<span>Mate</span></div>
+        <span class="logo-tag">Track Smart, Save More.</span>
+      </div>
+    </div>
+
+    <h1>Take Control<br>of Your <span>Finances</span></h1>
+    <p class="sub">Track expenses, set budgets, and achieve your financial goals with MoneyMate.</p>
+
+    <div class="feat-list">
+      <div class="feat-item"><div class="fi"><i class="bi bi-bar-chart-fill"></i></div><div>Track Expenses<br>Easily</div></div>
+      <div class="feat-item"><div class="fi"><i class="bi bi-shield-check"></i></div><div>Secure &amp; Private</div></div>
+      <div class="feat-item"><div class="fi"><i class="bi bi-bullseye"></i></div><div>Reach Your Goals</div></div>
+    </div>
+
+    <div class="illus">
+      <div class="chart-card">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="bars"><span></span><span></span><span></span><span></span></div>
+      </div>
+      <div class="rupee-bubble"><span>₹</span></div>
+      <div class="girl">👩🏻‍💻</div>
+    </div>
+
+    <div class="safe-box">
+      <i class="bi bi-shield-lock-fill shield"></i>
+      <div>
+        <h6>Your Data is Safe With Us</h6>
+        <p>We use top-notch security to keep your information protected.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: LOGIN -->
+  <section class="right">
+    <div class="login-card" id="card">
+      <div class="top-link">Don't have an account? <a href="#">Sign Up <i class="bi bi-arrow-right"></i></a></div>
+
+      <div class="brand-center">
+        <div class="logo-mark"><i class="bi bi-wallet2"></i><span class="coin">₹</span></div>
+        <div class="name">Money<span>Mate</span></div>
+        <div class="brand-line"><span>Track Smart, Save More.</span></div>
+      </div>
+
+      <h2>Login to Your Account</h2>
+      <p class="welcome">Welcome back! Please login to continue.</p>
+
+      <div id="msg" class="alert alert-success py-2 text-center"></div>
+
+      <form id="loginForm" novalidate>
+        <label class="field">
+          <i class="bi bi-envelope"></i>
+          <input type="text" id="user" placeholder="Email Address or Mobile Number" required>
+        </label>
+        <label class="field">
+          <i class="bi bi-lock"></i>
+          <input type="password" id="pass" placeholder="Enter Password" required>
+          <i class="bi bi-eye-slash toggle" id="toggle"></i>
+        </label>
+
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="form-check d-flex align-items-center gap-2 ps-0">
+            <input class="form-check-input mt-0 ms-0" type="checkbox" id="remember" checked>
+            <label class="form-check-label" for="remember">Remember Me</label>
+          </div>
+          <a href="#" class="forgot">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-login"><i class="bi bi-arrow-left-right"></i> Login</button>
+      </form>
+
+      <div class="or-line">or</div>
+
+      <button class="btn btn-social"><i class="bi bi-google g-icon"></i> Continue with Google</button>
+      <button class="btn btn-social"><i class="bi bi-facebook" style="color:#1877f2"></i> Continue with Facebook</button>
+
+      <div class="create">New to MoneyMate? <a href="#">Create Account <i class="bi bi-arrow-right"></i></a></div>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Show / hide password
+  const pass = document.getElementById('pass');
+  const toggle = document.getElementById('toggle');
+  toggle.addEventListener('click', () => {
+    const show = pass.type === 'password';
+    pass.type = show ? 'text' : 'password';
+    toggle.className = 'bi toggle ' + (show ? 'bi-eye' : 'bi-eye-slash');
+  });
+
+  // Simple form validation (demo only)
+  const msg = document.getElementById('msg');
+  document.getElementById('loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const u = document.getElementById('user').value.trim();
+    const p = pass.value.trim();
+    msg.style.display = 'block';
+    if (!u || !p) {
+      msg.className = 'alert alert-danger py-2 text-center';
+      msg.textContent = 'Please enter your email/mobile and password.';
+      return;
+    }
+    msg.className = 'alert alert-success py-2 text-center';
+    msg.textContent = 'Login successful! Redirecting to dashboard...';
+    setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+  });
+
+  // Subtle 3D tilt on the login card
+  const card = document.getElementById('card');
+  const right = document.querySelector('.right');
+  right.addEventListener('mousemove', e => {
+    if (innerWidth < 992) return;
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    card.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+  });
+  right.addEventListener('mouseleave', () => { card.style.transform = ''; });
+</script>
+</body>
+</html>
